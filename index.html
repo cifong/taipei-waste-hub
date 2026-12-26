@@ -1,9 +1,13 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#176246" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0f1614" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <title>臺北市垃圾清運與資源回收整合查詢</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
@@ -15,20 +19,26 @@
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" defer></script>
   <script src="./app.js" defer></script>
 </head>
+
 <body>
   <a class="skip-link" href="#main-content">跳至主要內容</a>
 
   <div class="container">
     <header class="site-header">
-      <div>
-        <h1>臺北市垃圾清運與資源回收整合查詢</h1>
-        <p class="subtitle">整合 5 項環保局開放資料（6 份 CSV）｜支援離線快取、本地紀錄與互動地圖</p>
+      <div class="brand">
+        <img class="brand-icon" src="./favicon.svg" alt="" width="48" height="48" />
+        <div>
+          <h1>臺北市垃圾清運與資源回收整合查詢</h1>
+          <p class="subtitle">整合 5 項環保局開放資料（6 份 CSV）｜支援離線快取、本地紀錄與互動地圖</p>
+        </div>
       </div>
       <div class="header-actions">
         <span id="clockDisplay" class="clock" aria-live="off"></span>
         <button id="themeBtn" class="btn secondary sm" type="button" aria-label="切換色彩主題">主題：系統</button>
-        <button id="openHistoryBtn" class="btn secondary sm" type="button" commandfor="historyDialog" command="show-modal">查詢紀錄（0）</button>
-        <button id="openDataBtn" class="btn sm" type="button" commandfor="dataDialog" command="show-modal">資料管理（0/6）</button>
+        <button id="openHistoryBtn" class="btn secondary sm" type="button" commandfor="historyDialog"
+          command="show-modal">查詢紀錄（0）</button>
+        <button id="openDataBtn" class="btn sm" type="button" commandfor="dataDialog"
+          command="show-modal">資料管理（0/6）</button>
       </div>
     </header>
 
@@ -42,33 +52,33 @@
       </div>
 
       <div class="tabs" role="tablist" aria-label="查詢類別">
-        <button id="tab-trucks" class="tab-btn" role="tab" type="button" data-tab="trucks"
-          aria-selected="true" aria-controls="panel-trucks" tabindex="0">
+        <button id="tab-trucks" class="tab-btn" role="tab" type="button" data-tab="trucks" aria-selected="true"
+          aria-controls="panel-trucks" tabindex="0">
           <span class="tab-title">1. 垃圾車路線</span>
           <span id="meta-trucks" class="tab-meta">未匯入</span>
         </button>
-        <button id="tab-limited" class="tab-btn" role="tab" type="button" data-tab="limited"
-          aria-selected="false" aria-controls="panel-limited" tabindex="-1">
+        <button id="tab-limited" class="tab-btn" role="tab" type="button" data-tab="limited" aria-selected="false"
+          aria-controls="panel-limited" tabindex="-1">
           <span class="tab-title">2. 限時收受點</span>
           <span id="meta-limited" class="tab-meta">未匯入</span>
         </button>
-        <button id="tab-bins" class="tab-btn" role="tab" type="button" data-tab="bins"
-          aria-selected="false" aria-controls="panel-bins" tabindex="-1">
+        <button id="tab-bins" class="tab-btn" role="tab" type="button" data-tab="bins" aria-selected="false"
+          aria-controls="panel-bins" tabindex="-1">
           <span class="tab-title">3. 行人清潔箱</span>
           <span id="meta-bins" class="tab-meta">未匯入</span>
         </button>
-        <button id="tab-bags" class="tab-btn" role="tab" type="button" data-tab="bags"
-          aria-selected="false" aria-controls="panel-bags" tabindex="-1">
+        <button id="tab-bags" class="tab-btn" role="tab" type="button" data-tab="bags" aria-selected="false"
+          aria-controls="panel-bags" tabindex="-1">
           <span class="tab-title">4. 垃圾袋代售</span>
           <span id="meta-bags" class="tab-meta">未匯入</span>
         </button>
-        <button id="tab-guide" class="tab-btn" role="tab" type="button" data-tab="guide"
-          aria-selected="false" aria-controls="panel-guide" tabindex="-1">
+        <button id="tab-guide" class="tab-btn" role="tab" type="button" data-tab="guide" aria-selected="false"
+          aria-controls="panel-guide" tabindex="-1">
           <span class="tab-title">5. 回收分類</span>
           <span id="meta-guide" class="tab-meta">未匯入</span>
         </button>
-        <button id="tab-map" class="tab-btn" role="tab" type="button" data-tab="map"
-          aria-selected="false" aria-controls="panel-map" tabindex="-1">
+        <button id="tab-map" class="tab-btn" role="tab" type="button" data-tab="map" aria-selected="false"
+          aria-controls="panel-map" tabindex="-1">
           <span class="tab-title">地圖查看</span>
           <span id="meta-map" class="tab-meta">尚無座標</span>
         </button>
@@ -88,7 +98,9 @@
           <div class="filter-grid cols-3">
             <div class="field">
               <label for="trucksDistrict">行政區</label>
-              <select id="trucksDistrict"><option value="">全部行政區</option></select>
+              <select id="trucksDistrict">
+                <option value="">全部行政區</option>
+              </select>
             </div>
             <div class="field">
               <label for="trucksKeyword">關鍵字</label>
@@ -115,13 +127,16 @@
       </section>
 
       <!-- Tab 2: 限時收受點 -->
-      <section id="panel-limited" role="tabpanel" aria-labelledby="tab-limited" data-panel="limited" hidden="until-found">
+      <section id="panel-limited" role="tabpanel" aria-labelledby="tab-limited" data-panel="limited"
+        hidden="until-found">
         <h2 class="sr-only">垃圾資源回收與廚餘回收限時收受點查詢</h2>
         <search class="panel" aria-label="篩選限時收受點">
           <div class="filter-grid cols-3">
             <div class="field">
               <label for="limitedDistrict">行政區</label>
-              <select id="limitedDistrict"><option value="">全部行政區</option></select>
+              <select id="limitedDistrict">
+                <option value="">全部行政區</option>
+              </select>
             </div>
             <div class="field">
               <label for="limitedKeyword">關鍵字</label>
@@ -139,7 +154,8 @@
         </search>
         <div class="meta-bar"><span id="count-limited" aria-live="polite" aria-atomic="true">共 0 筆</span></div>
         <ul id="list-limited" class="card-list"></ul>
-        <div class="more-wrap"><button id="more-limited" class="btn secondary hidden" type="button">顯示更多結果</button></div>
+        <div class="more-wrap"><button id="more-limited" class="btn secondary hidden" type="button">顯示更多結果</button>
+        </div>
       </section>
 
       <!-- Tab 3: 行人專用清潔箱 -->
@@ -156,7 +172,9 @@
           <div class="filter-grid cols-3">
             <div class="field">
               <label for="binsDistrict">行政區</label>
-              <select id="binsDistrict"><option value="">全部行政區</option></select>
+              <select id="binsDistrict">
+                <option value="">全部行政區</option>
+              </select>
             </div>
             <div class="field">
               <label for="binsKeyword">關鍵字</label>
@@ -184,7 +202,9 @@
           <div class="filter-grid cols-2">
             <div class="field">
               <label for="bagsDistrict">行政區</label>
-              <select id="bagsDistrict"><option value="">全部行政區</option></select>
+              <select id="bagsDistrict">
+                <option value="">全部行政區</option>
+              </select>
             </div>
             <div class="field">
               <label for="bagsKeyword">關鍵字</label>
@@ -215,7 +235,9 @@
           <div class="filter-grid cols-2">
             <div class="field">
               <label for="guideCategory">大類別</label>
-              <select id="guideCategory"><option value="">全部大類別</option></select>
+              <select id="guideCategory">
+                <option value="">全部大類別</option>
+              </select>
             </div>
             <div class="field">
               <label for="guideKeyword">關鍵字</label>
@@ -244,7 +266,9 @@
           <div class="filter-grid cols-3">
             <div class="field">
               <label for="mapDistrict">行政區</label>
-              <select id="mapDistrict"><option value="">全部行政區</option></select>
+              <select id="mapDistrict">
+                <option value="">全部行政區</option>
+              </select>
             </div>
             <div class="field">
               <label for="mapKeyword">關鍵字</label>
@@ -290,9 +314,11 @@
           <span class="legend-item"><span class="marker-shape shape-circle legend-truck-soon"></span>圓形／藍：30 分內抵達</span>
           <span class="legend-item"><span class="marker-shape shape-circle legend-truck-idle"></span>圓形／深綠：其他時段</span>
           <span class="legend-item"><span class="marker-shape shape-diamond legend-limited"></span>菱形／紫：限時收受點</span>
-          <span class="legend-item"><span class="marker-shape shape-diamond legend-limited-nofood"></span>菱形／灰：限時點（不含廚餘）</span>
+          <span class="legend-item"><span
+              class="marker-shape shape-diamond legend-limited-nofood"></span>菱形／灰：限時點（不含廚餘）</span>
           <span class="legend-item"><span class="marker-shape shape-square legend-bin-main"></span>方形／琥珀：清潔箱主表</span>
-          <span class="legend-item"><span class="marker-shape shape-square legend-bin-hotspot"></span>方形／青：商圈 130 點</span>
+          <span class="legend-item"><span class="marker-shape shape-square legend-bin-hotspot"></span>方形／青：商圈 130
+            點</span>
         </div>
 
         <div id="mapWrap">
@@ -380,4 +406,5 @@
     </div>
   </dialog>
 </body>
+
 </html>
