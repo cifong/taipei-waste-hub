@@ -1,0 +1,47 @@
+{
+  "files": {
+    "trucks.csv": {
+      "dataset_id": "trucks",
+      "rows": 4012,
+      "sha256": "d4374358944072039d0cbe15ddad4e6fd9f70bb3f212d3278fcb9dfe317d7737",
+      "source_url": "https://data.taipei/api/dataset/6bb3304b-4f46-4bb0-8cd1-60c66dcd1cae/resource/a6e90031-7ec4-4089-afb5-361a4efe7202/download",
+      "updated_at": "2026-12-26T15:47:30+08:00"
+    },
+    "limited.csv": {
+      "dataset_id": "limited",
+      "rows": 30,
+      "sha256": "ab39657c008f70817f10489a2c60062d8cf3e9ce9430a889236fabb0a422ad48",
+      "source_url": "https://data.taipei/api/frontstage/tpeod/dataset/resource.download?rid=0263f0ce-403a-45ed-a407-c69285b6cad2",
+      "updated_at": "2026-12-26T15:47:30+08:00"
+    },
+    "bins.csv": {
+      "dataset_id": "bins",
+      "rows": 633,
+      "sha256": "21609df73c8c8467e68f47df76077ebc72f7a8868733ddca16c20a59fa3dcefe",
+      "source_url": "https://data.taipei/api/dataset/a835f3ba-7f50-4b0d-91a6-9df128632d1c/resource/267d550f-c6ec-46e0-b8af-fd5a464eb098/download",
+      "updated_at": "2026-12-26T15:47:30+08:00"
+    },
+    "bins_hotspot.csv": {
+      "dataset_id": "bins",
+      "rows": 130,
+      "sha256": "2d4720e54b41cc656b6d49b3dae712eaa8e3a9a98af0bb25349bf12fea217ca5",
+      "source_url": "https://data.taipei/api/dataset/a835f3ba-7f50-4b0d-91a6-9df128632d1c/resource/2030d728-9597-437d-81a4-cf2a44c7f114/download",
+      "updated_at": "2026-12-26T15:47:30+08:00"
+    },
+    "bags.csv": {
+      "dataset_id": "bags",
+      "rows": 2427,
+      "sha256": "8e9df1ce8c14d8576872bd3609ee750052ec852038408e6dde90357a97b9efa7",
+      "source_url": "https://data.taipei/api/dataset/cd95ab7d-dd94-4825-a6c5-b2ea0329ff0f/resource/9edad46b-6f4f-4931-9452-2669f622060e/download",
+      "updated_at": "2026-12-26T15:47:30+08:00"
+    },
+    "guide.csv": {
+      "dataset_id": "guide",
+      "rows": 11,
+      "sha256": "d100ec26ea67596be30d3ded6c32e59480f7e4e75353aa4f70d2aae93f90c1c2",
+      "source_url": "https://data.taipei/api/frontstage/tpeod/dataset/resource.download?rid=a4693269-1a96-4914-9c4d-cd7cfb3f3bce",
+      "updated_at": "2026-12-26T15:47:30+08:00"
+    }
+  },
+  "last_updated_at": "2026-12-26T15:47:30+08:00"
+}
